@@ -2,7 +2,7 @@
 using System.Windows;
 using System.Windows.Media;
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	public partial class App : Application
 	{
@@ -56,7 +56,7 @@ namespace MarvinsAIRA
 
 				Dispatcher.BeginInvoke( () =>
 				{
-					var mainWindow = MarvinsAIRA.MainWindow.Instance;
+					var mainWindow = DeWitsAIRA.MainWindow.Instance;
 
 					if ( mainWindow != null )
 					{

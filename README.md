@@ -1,7 +1,17 @@
-# MarvinsAIRA
- 
-This is the repo for the original classic (1.x) Marvin's Awesome iRacing App.  This app is no longer being updated.
+# DeWit's Force Feedback
 
-The repo for the latest app, MAIRA Refactored (2.x), can be found here -
+This is a customized version of the classic iRacing force-feedback application. It includes configurable gear-change and shift-RPM wheel vibrations.
 
-https://github.com/mherbold/MarvinsAIRARefactored
+The application does not check for or install updates automatically. To install a build, publish the app and compile `InstallScript.iss` with Inno Setup.
+
+## Build
+
+On Windows with the .NET 8 SDK:
+
+```powershell
+dotnet publish DeWitsAIRA.csproj -c Release -o bin\publish\DeWitsAIRA
+```
+
+Then open `InstallScript.iss` with the Inno Setup Compiler to create the installer. The installer uses a separate application ID from the original application and does not replace it.
+
+This project is based on the original work by Marvin Herbold; see [LICENSE](LICENSE) for the applicable license and copyright notices.

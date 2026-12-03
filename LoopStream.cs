@@ -1,6 +1,6 @@
 ﻿using NAudio.Wave;
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	public class LoopStream( WaveStream waveStream ) : WaveStream
 	{

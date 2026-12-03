@@ -7,7 +7,7 @@ using System.Windows.Media.Imaging;
 
 using SharpDX.DirectInput;
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	public partial class App : Application
 	{
@@ -85,6 +85,13 @@ namespace MarvinsAIRA
 		private float _ffb_rawSteadyStateTorqueNM = 0f;
 		private float _ffb_steadyStateTorqueNM = 0f;
 
+		private const int FFB_UNKNOWN_GEAR = int.MinValue;
+		private const float FFB_GEAR_CHANGE_BURST_DURATION_MS = 100f;
+		private float _ffb_gearChangeTimerMS = FFB_GEAR_CHANGE_BURST_DURATION_MS;
+		private int _ffb_lastGear = FFB_UNKNOWN_GEAR;
+		private float _ffb_shiftRPMWavePhase = 0f;
+		private float _ffb_shiftRPMGateTimerMS = 0f;
+
 		public bool _ffb_drawPrettyGraph = false;
 		public int _ffb_prettyGraphCurrentX = 0;
 		public readonly WriteableBitmap _ffb_writeableBitmap = new( FFB_WRITEABLE_BITMAP_WIDTH, FFB_WRITEABLE_BITMAP_HEIGHT, FFB_WRITEABLE_BITMAP_DPI, FFB_WRITEABLE_BITMAP_DPI, PixelFormats.Bgra32, null );
@@ -141,7 +148,7 @@ namespace MarvinsAIRA
 
 		public void InitializeForceFeedback( nint windowHandle, bool isFirstInitialization = false )
 		{
-			var mainWindow = MarvinsAIRA.MainWindow.Instance;
+			var mainWindow = DeWitsAIRA.MainWindow.Instance;
 
 			if ( isFirstInitialization && ( mainWindow != null ) )
 			{
@@ -495,7 +502,7 @@ namespace MarvinsAIRA
 
 		public void UpdateForceFeedback( float deltaTime, bool pauseInputProcessing, nint windowHandle )
 		{
-			var mainWindow = MarvinsAIRA.MainWindow.Instance;
+			var mainWindow = DeWitsAIRA.MainWindow.Instance;
 
 			if ( !pauseInputProcessing )
 			{
@@ -1088,6 +1095,85 @@ namespace MarvinsAIRA
 			_ffb_peakShockVel = peakShockVel;
 		}
 
+		private void ResetGearShiftVibrations()
+		{
+			_ffb_gearChangeTimerMS = FFB_GEAR_CHANGE_BURST_DURATION_MS;
+			_ffb_lastGear = FFB_UNKNOWN_GEAR;
+			_ffb_shiftRPMWavePhase = 0f;
+			_ffb_shiftRPMGateTimerMS = 0f;
+		}
+
+		private float UFF_GearChangeVibration( float deltaMilliseconds )
+		{
+			var strength = Settings.GearChangeVibrateStrength;
+			var vibrationAllowed = _irsdk_isOnTrack && ( _irsdk_simMode != "replay" ) && !_ffb_playingBackNow;
+
+			if ( !vibrationAllowed || ( strength <= 0f ) || ( Settings.WheelMaxForce <= 0f ) )
+			{
+				_ffb_lastGear = _irsdk_gear;
+				_ffb_gearChangeTimerMS = FFB_GEAR_CHANGE_BURST_DURATION_MS;
+
+				return 0f;
+			}
+
+			if ( _irsdk_gear != _ffb_lastGear )
+			{
+				if ( ( _irsdk_gear != 0 ) && ( _ffb_lastGear != FFB_UNKNOWN_GEAR ) )
+				{
+					_ffb_gearChangeTimerMS = 0f;
+				}
+
+				_ffb_lastGear = _irsdk_gear;
+			}
+
+			if ( _ffb_gearChangeTimerMS >= FFB_GEAR_CHANGE_BURST_DURATION_MS )
+			{
+				return 0f;
+			}
+
+			var phase = ( _ffb_gearChangeTimerMS * 0.001f * Settings.GearChangeVibrateFrequency ) % 1f;
+			var result = ( phase < 0.5f ) ? strength : -strength;
+
+			_ffb_gearChangeTimerMS += deltaMilliseconds;
+
+			return result;
+		}
+
+		private float UFF_ShiftRPMVibration( float deltaMilliseconds )
+		{
+			var strength = Settings.ShiftRPMVibrateStrength;
+			var vibrationAllowed = _irsdk_isOnTrack
+				&& ( _irsdk_simMode != "replay" )
+				&& !_ffb_playingBackNow
+				&& ( _irsdk_rpm >= _irsdk_shiftLightsShiftRPM )
+				&& ( _irsdk_numForwardGears > 0 )
+				&& ( _irsdk_gear < _irsdk_numForwardGears );
+
+			if ( !vibrationAllowed || ( strength <= 0f ) || ( Settings.WheelMaxForce <= 0f ) )
+			{
+				_ffb_shiftRPMWavePhase = 0f;
+				_ffb_shiftRPMGateTimerMS = 0f;
+
+				return 0f;
+			}
+
+			var result = ( _ffb_shiftRPMGateTimerMS < Settings.ShiftRPMVibratePulseDuration )
+				? ( ( _ffb_shiftRPMWavePhase < 0.5f ) ? strength : -strength )
+				: 0f;
+
+			_ffb_shiftRPMWavePhase += Settings.ShiftRPMVibrateFrequency * deltaMilliseconds * 0.001f;
+			_ffb_shiftRPMWavePhase -= MathF.Floor( _ffb_shiftRPMWavePhase );
+			_ffb_shiftRPMGateTimerMS += deltaMilliseconds;
+
+			if ( _ffb_shiftRPMGateTimerMS >= Settings.ShiftRPMVibratePulseDuration * 2f )
+			{
+				_ffb_shiftRPMGateTimerMS -= Settings.ShiftRPMVibratePulseDuration * 2f;
+				_ffb_shiftRPMWavePhase = 0f;
+			}
+
+			return result;
+		}
+
 		private void UpdateForceFeedback()
 		{
 			UFF_ProcessYawRateFactor();
@@ -1155,6 +1241,8 @@ namespace MarvinsAIRA
 
 			if ( !Settings.ForceFeedbackEnabled )
 			{
+				ResetGearShiftVibrations();
+
 				return;
 			}
 
@@ -1521,6 +1609,12 @@ namespace MarvinsAIRA
 				var curveScale = 1f / ( Settings.WheelMaxForce - Settings.MinForce );
 
 				ffbOutputNM = MathF.Sign( ffbOutputNM ) * ( MathF.Min( Settings.MaxForce, MathF.Pow( ( ffbOutputNMAbs - Settings.MinForce ) * curveScale, Settings.FFBCurve ) / curveScale + Settings.MinForce ) );
+
+				var deltaMilliseconds = 1000f / FFB_UPDATE_FREQUENCY;
+
+				ffbOutputNM += UFF_GearChangeVibration( deltaMilliseconds );
+				ffbOutputNM += UFF_ShiftRPMVibration( deltaMilliseconds );
+				ffbOutputNM = Math.Clamp( ffbOutputNM, -Settings.WheelMaxForce, Settings.WheelMaxForce );
 
 				// finally convert from NM to DI units
 

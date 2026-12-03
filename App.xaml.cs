@@ -5,7 +5,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows;
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	public partial class App : Application
 	{
@@ -60,7 +60,6 @@ namespace MarvinsAIRA
 
 				InitializeConsole();
 				InitializeSettings();
-				InitializeService();
 				InitializeVoice();
 				InitializeSounds();
 				InitializeInputs( windowHandle );

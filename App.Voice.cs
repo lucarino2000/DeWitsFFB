@@ -2,7 +2,7 @@
 using System.Speech.Synthesis;
 using System.Windows;
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	public partial class App : Application
 	{

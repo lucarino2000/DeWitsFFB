@@ -4,7 +4,7 @@ using System.Windows;
 using NAudio.Wave;
 using NAudio.Wave.SampleProviders;
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	public partial class App : Application
 	{

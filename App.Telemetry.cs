@@ -3,7 +3,7 @@ using System.IO.MemoryMappedFiles;
 using System.Runtime.InteropServices;
 using System.Windows;
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	[StructLayout( LayoutKind.Sequential, Pack = 4 )]
 	public struct TelemetryData

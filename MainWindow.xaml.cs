@@ -20,7 +20,7 @@ using Hardcodet.Wpf.TaskbarNotification;
 
 using Brushes = System.Windows.Media.Brushes;
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	public partial class MainWindow : Window
 	{
@@ -53,8 +53,6 @@ namespace MarvinsAIRA
 		private bool _win_dieNow = false;
 		private bool _win_wasConnectedToSimulator = false;
 		private bool _win_turnOffForceFeedback = false;
-
-		private string? _win_installerFilePath = null;
 
 		private nint _win_windowHandle = 0;
 		private IntPtr _win_originalWindowStyle = 0;
@@ -101,14 +99,6 @@ namespace MarvinsAIRA
 			return systemVersion?.ToString() ?? string.Empty;
 		}
 
-		public void CloseAndLaunchInstaller( string installerFilePath )
-		{
-			_win_dieNow = true;
-			_win_installerFilePath = installerFilePath;
-
-			Close();
-		}
-
 		private void Window_Closing( object sender, CancelEventArgs e )
 		{
 			var app = (App) Application.Current;
@@ -129,7 +119,7 @@ namespace MarvinsAIRA
 
 					if ( !app.Settings.HideTrayAlert )
 					{
-						MARIA_TaskbarIcon.ShowBalloonTip( "Hello there!", "Marvin's Awesome iRacing App is over here now.", BalloonIcon.None );
+						DEWIT_TaskbarIcon.ShowBalloonTip( "Hello there!", "DeWit's Awesome iRacing App is over here now.", BalloonIcon.None );
 					}
 				}
 			}
@@ -174,18 +164,9 @@ namespace MarvinsAIRA
 
 			Instance = null;
 
-			if ( _win_installerFilePath != null )
-			{
-				var processStartInfo = new ProcessStartInfo( _win_installerFilePath )
-				{
-					UseShellExecute = true
-				};
-
-				Process.Start( processStartInfo );
-			}
 		}
 
-		private async void Window_Activated( object sender, EventArgs e )
+		private void Window_Activated( object sender, EventArgs e )
 		{
 			if ( !_win_initialized )
 			{
@@ -269,26 +250,12 @@ namespace MarvinsAIRA
 				_win_bootMeUp.TargetUser = BootMeUp.TargetUsers.CurrentUser;
 				_win_bootMeUp.Enabled = app.Settings.StartWithWindows;
 
-				// supporters textbox
-
-				string[] supporterList = [ "@lucciano.netto", "Bruno Cerdeira Santos", "DIOGO XAVIER OLIVEIRA", "Herbert Heissenberger", "Robert JL Henry", "Chad McNeese", "Marcos Martins de Souza", "Erin Andrusak", "Matthew Davids", "Travis Boudreaux", "f1iq.bsky.social", "Tomáš Šulek", "Alberto Rama", "Andreas Mauchle", "@azmath16", "Camron Frederick", "@broch_evans", "Christian Scherf", "Chao Du", "Tyler Hagan", "Shane Cochran", "Flavio A Mendes", "G. Balla", "Greg Ogilvie", "Jeff Fritscher", "Jonathan E Marshall", "Maksym Palazov", "Robert Perry", "Nelson Rivera", "Nash Milincic", "Joachim Osbeck", "Paolo", "Panayiotis Papaioannou", "Rony Issak", "Rick", "Simon A Todd", "stuart h ware", "Timothy Craig", "Maciej Tonderski", "V A Parnell Jr MD", "Yafar Abdala.", "Ari D Sherwood", "Brendan Hobbart", "Dave Cam", "Dan", "steven slater", "Mitchell Bowen", "M C Hastrich", "Ryan Feltrin", "Ba Anh Vu", "Alan King", "Jakub Trinkl", "John Cherry", "Ryan Bath", "Travis Rhoads", "Robert Watson", "Sascha", "John Ebersole", "Rowly", "William Daily Jr", "didier porte", "Alan", "MR A M HALL", "Binesh Lad", "Michael Buckley", "Carlos Mancuso", "Chad Buchanan", "Christian Elsinger", "Daniel R", "David", "Dirk Ehrhardt", "Daniel König", "Geert Van Laere", "Glen D Blanchard DDS", "Greg Obrigavitch", "hamilton smith", "Hugo", "Sean Symes", "illuminodie", "João Carriço", "Julian", "Kevin Burke", "marcus iglesias de souza oliveira", "@joeyladouceur", "Marco", "Mark Fleming", "Marin Marinov", "Marshall", "Mark G", "@G83MIKE", "Mikey Polard", "Mark R McLewee", "Kevin J Fanning", "Patrick Rochadel", "John McCallion", "Sergio Junior", "Shawn L Parrish", "@sidgeracing", "@fuelpodcast", "Stephane THIBAUT", "T", "Johan Grankvist", "Ade", "Timothy Moore", "YAMINE TAIEB", "Matt Swift", "BorkulusRift", "Ahmad El Baba", "ARMracing", "Chase", "Crispin Williamson", "Alberto", "Grimaldi Jean", "@eliassomo97", "FABIO R QUEIROZ", "Adrian G Rubio", "Grimax Racing", "Halan Williams", "GUIDOTTI", "Jeroni Fajardo", "Peynado", "Karl Thoroddsen", "Mr Kurt Nicholson", "Alexander Socher", "candido martinez", "Markus Kathan", "Massimo Martiglia", "Michie", "John Millet", "@millsdo", "Nicholas Williams", "Noah Rusk", "Ole", "Olly", "Omar Carlet", "S.Schels", "Rene Vorwerk", "Robert Gerke", "Sergio Macias", "Shane Gleeson", "AUSTIN ELLIOTT", "Stanislav Boldyryev", "Steven Barker", "Lufino", "Tom Weston", "Tripp Lanier", "CRISTIAN VILLENA SANCHEZ", "zdenek.kaska@gmail.com", "joy perez", "JOAO BATISTA", "Rodrigo Ribeiro R S lima", "Sebastian", "Yann LE DOUSSAL", "Elprimartin", "Enrico castellano", "EatisLee", "SEBASTIAO FERREIRA", "jeremy", "Knosby", "Luka", "Miguel Angel Casado González", "and to all of the others who have chosen to remain anonymous." ];
-
-				Supporters_TextBox.Text = "Thank you to " + string.Join( ", ", supporterList );
-
-				//
-
 				_win_initialized = true;
 
 				// set window title
 
 				Title = Title + " " + GetVersion();
 
-				// check for updates
-
-				if ( app.Settings.CheckForUpdates )
-				{
-					await app.CheckForUpdates( false );
-				}
 			}
 		}
 
@@ -1617,15 +1584,6 @@ namespace MarvinsAIRA
 			var pauseWhenSimulatorIsNotRunning = checkBox.IsChecked == true;
 		}
 
-		private async void CheckForUpdateNow_Button_Click( object sender, RoutedEventArgs e )
-		{
-			var app = (App) Application.Current;
-
-			app.WriteLine( "CheckForUpdateNow_Button_Click called." );
-
-			await app.CheckForUpdates( true );
-		}
-
 		#endregion
 
 		#region Settings tab - Save file tab
@@ -1791,112 +1749,18 @@ namespace MarvinsAIRA
 
 		#region Help tab
 
-		private void SeeHelpDocumentation_Button_Click( object sender, RoutedEventArgs e )
+		private void CopyConsoleLog_Button_Click( object sender, RoutedEventArgs e )
 		{
 			var app = (App) Application.Current;
 
-			app.WriteLine( "SeeHelpDocumentation_Click called." );
-
-			string url = "https://herboldracing.com/marvins-awesome-iracing-app-maira/";
-
-			var processStartInfo = new ProcessStartInfo( "cmd", $"/c start {url}" )
-			{
-				CreateNoWindow = true
-			};
-
-			Process.Start( processStartInfo );
-		}
-
-		private void GoToIRacingForumThread_Button_Click( object sender, RoutedEventArgs e )
-		{
-			var app = (App) Application.Current;
-
-			app.WriteLine( "GoToIRacingForumThread_Click called." );
-
-			string url = "https://forums.iracing.com/discussion/72467/marvins-awesome-iracing-app";
-
-			var processStartInfo = new ProcessStartInfo( "cmd", $"/c start {url}" )
-			{
-				CreateNoWindow = true
-			};
-
-			Process.Start( processStartInfo );
-		}
-
-		private void SendMarvinYourConsoleLog_Button_Click( object sender, RoutedEventArgs e )
-		{
-			var app = (App) Application.Current;
-
-			app.WriteLine( "SendMarvinYourConsoleLog_Click called." );
+			app.WriteLine( "CopyConsoleLog_Button_Click called." );
 
 			var text = Console_TextBox.Text.Replace( "\r\n", "\r\n\t" );
 
 			Clipboard.SetText( $"\r\n\r\n\t{text}\r\n" );
-
-			string url = "https://forums.iracing.com/messages/add/Marvin%20Herbold";
-
-			var processStartInfo = new ProcessStartInfo( "cmd", $"/c start {url}" )
-			{
-				CreateNoWindow = true
-			};
-
-			Process.Start( processStartInfo );
 		}
 
 		#endregion
-
-		#region Contribute tab
-
-		private void GoToGitHub_Button_Click( object sender, RoutedEventArgs e )
-		{
-			var app = (App) Application.Current;
-
-			app.WriteLine( "GoToGitHub_Button_Click called." );
-
-			string url = "https://github.com/mherbold/MarvinsAIRA";
-
-			var processStartInfo = new ProcessStartInfo( "cmd", $"/c start {url}" )
-			{
-				CreateNoWindow = true
-			};
-
-			Process.Start( processStartInfo );
-		}
-
-		private void GoToBuyMeACoffee_Button_Click( object sender, RoutedEventArgs e )
-		{
-			var app = (App) Application.Current;
-
-			app.WriteLine( "GoToBuyMeACoffee_Button_Click called." );
-
-			string url = "https://buymeacoffee.com/marvinherbold";
-
-			var processStartInfo = new ProcessStartInfo( "cmd", $"/c start {url}" )
-			{
-				CreateNoWindow = true
-			};
-
-			Process.Start( processStartInfo );
-		}
-
-		private void EtsyStore_Button_Click( object sender, RoutedEventArgs e )
-		{
-			var app = (App) Application.Current;
-
-			app.WriteLine( "EtsyStore_Button_Click called." );
-
-			string url = "https://www.etsy.com/listing/1896548281/marvins-awesome-iracing-app-logo";
-
-			var processStartInfo = new ProcessStartInfo( "cmd", $"/c start {url}" )
-			{
-				CreateNoWindow = true
-			};
-
-			Process.Start( processStartInfo );
-		}
-
-		#endregion
-
 		#region Advanced
 
 		private void Advanced_ToggleSwitch_Toggled( object sender, RoutedEventArgs e )

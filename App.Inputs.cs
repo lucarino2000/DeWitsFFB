@@ -3,9 +3,9 @@ using System.Windows;
 
 using SharpDX.DirectInput;
 
-using static MarvinsAIRA.Settings;
+using static DeWitsAIRA.Settings;
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	public partial class App : Application
 	{

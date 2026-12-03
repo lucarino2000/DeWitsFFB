@@ -6,7 +6,7 @@ using System.Xml.Serialization;
 
 using SharpDX.DirectInput;
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	public class Settings : INotifyPropertyChanged
 	{
@@ -2651,48 +2651,237 @@ namespace MarvinsAIRA
 			}
 		}
 
-		/* Check for updates */
+		private float _gearChangeVibrateStrength = 0f;
 
-		private bool _checkForUpdates = true;
-
-		public bool CheckForUpdates
+		public float GearChangeVibrateStrength
 		{
-			get => _checkForUpdates;
+			get => _gearChangeVibrateStrength;
 
 			set
 			{
-				if ( _checkForUpdates != value )
+				value = Math.Clamp( value, 0f, 10f );
+
+				if ( _gearChangeVibrateStrength != value )
 				{
 					var app = (App) Application.Current;
 
-					app.WriteLine( $"CheckForUpdates changed - before {_checkForUpdates} now {value}" );
+					app.WriteLine( $"GearChangeVibrateStrength changed - before {_gearChangeVibrateStrength} now {value}" );
 
-					_checkForUpdates = value;
+					_gearChangeVibrateStrength = value;
 
 					OnPropertyChanged();
+					GearChangeVibrateStrengthString = $"!{value:F1}";
 				}
 			}
 		}
 
-		/* Automatically download updates */
+		private string _gearChangeVibrateStrengthString = "0.0";
 
-		private bool _automaticallyDownloadUpdates = false;
-
-		public bool AutomaticallyDownloadUpdates
+		[XmlIgnore]
+		public string GearChangeVibrateStrengthString
 		{
-			get => _automaticallyDownloadUpdates;
+			get => _gearChangeVibrateStrengthString;
 
 			set
 			{
-				if ( _automaticallyDownloadUpdates != value )
+				if ( ( value.Length > 0 ) && ( value[ 0 ] == '!' ) )
+				{
+					value = value[ 1.. ];
+
+					if ( _gearChangeVibrateStrengthString != value )
+					{
+						_gearChangeVibrateStrengthString = value;
+
+						OnPropertyChanged();
+					}
+				}
+			}
+		}
+
+		private int _gearChangeVibrateFrequency = 30;
+
+		public int GearChangeVibrateFrequency
+		{
+			get => _gearChangeVibrateFrequency;
+
+			set
+			{
+				value = Math.Clamp( value, 5, 120 );
+
+				if ( _gearChangeVibrateFrequency != value )
 				{
 					var app = (App) Application.Current;
 
-					app.WriteLine( $"AutomaticallyDownloadUpdates changed - before {_automaticallyDownloadUpdates} now {value}" );
+					app.WriteLine( $"GearChangeVibrateFrequency changed - before {_gearChangeVibrateFrequency} now {value}" );
 
-					_automaticallyDownloadUpdates = value;
+					_gearChangeVibrateFrequency = value;
 
 					OnPropertyChanged();
+					GearChangeVibrateFrequencyString = $"!{value}";
+				}
+			}
+		}
+
+		private string _gearChangeVibrateFrequencyString = "30";
+
+		[XmlIgnore]
+		public string GearChangeVibrateFrequencyString
+		{
+			get => _gearChangeVibrateFrequencyString;
+
+			set
+			{
+				if ( ( value.Length > 0 ) && ( value[ 0 ] == '!' ) )
+				{
+					value = value[ 1.. ];
+
+					if ( _gearChangeVibrateFrequencyString != value )
+					{
+						_gearChangeVibrateFrequencyString = value;
+
+						OnPropertyChanged();
+					}
+				}
+			}
+		}
+
+		private float _shiftRPMVibrateStrength = 0f;
+
+		public float ShiftRPMVibrateStrength
+		{
+			get => _shiftRPMVibrateStrength;
+
+			set
+			{
+				value = Math.Clamp( value, 0f, 10f );
+
+				if ( _shiftRPMVibrateStrength != value )
+				{
+					var app = (App) Application.Current;
+
+					app.WriteLine( $"ShiftRPMVibrateStrength changed - before {_shiftRPMVibrateStrength} now {value}" );
+
+					_shiftRPMVibrateStrength = value;
+
+					OnPropertyChanged();
+					ShiftRPMVibrateStrengthString = $"!{value:F1}";
+				}
+			}
+		}
+
+		private string _shiftRPMVibrateStrengthString = "0.0";
+
+		[XmlIgnore]
+		public string ShiftRPMVibrateStrengthString
+		{
+			get => _shiftRPMVibrateStrengthString;
+
+			set
+			{
+				if ( ( value.Length > 0 ) && ( value[ 0 ] == '!' ) )
+				{
+					value = value[ 1.. ];
+
+					if ( _shiftRPMVibrateStrengthString != value )
+					{
+						_shiftRPMVibrateStrengthString = value;
+
+						OnPropertyChanged();
+					}
+				}
+			}
+		}
+
+		private int _shiftRPMVibrateFrequency = 60;
+
+		public int ShiftRPMVibrateFrequency
+		{
+			get => _shiftRPMVibrateFrequency;
+
+			set
+			{
+				value = Math.Clamp( value, 5, 120 );
+
+				if ( _shiftRPMVibrateFrequency != value )
+				{
+					var app = (App) Application.Current;
+
+					app.WriteLine( $"ShiftRPMVibrateFrequency changed - before {_shiftRPMVibrateFrequency} now {value}" );
+
+					_shiftRPMVibrateFrequency = value;
+
+					OnPropertyChanged();
+					ShiftRPMVibrateFrequencyString = $"!{value}";
+				}
+			}
+		}
+
+		private string _shiftRPMVibrateFrequencyString = "60";
+
+		[XmlIgnore]
+		public string ShiftRPMVibrateFrequencyString
+		{
+			get => _shiftRPMVibrateFrequencyString;
+
+			set
+			{
+				if ( ( value.Length > 0 ) && ( value[ 0 ] == '!' ) )
+				{
+					value = value[ 1.. ];
+
+					if ( _shiftRPMVibrateFrequencyString != value )
+					{
+						_shiftRPMVibrateFrequencyString = value;
+
+						OnPropertyChanged();
+					}
+				}
+			}
+		}
+
+		private int _shiftRPMVibratePulseDuration = 80;
+
+		public int ShiftRPMVibratePulseDuration
+		{
+			get => _shiftRPMVibratePulseDuration;
+
+			set
+			{
+				value = Math.Clamp( value, 10, 500 );
+
+				if ( _shiftRPMVibratePulseDuration != value )
+				{
+					var app = (App) Application.Current;
+
+					app.WriteLine( $"ShiftRPMVibratePulseDuration changed - before {_shiftRPMVibratePulseDuration} now {value}" );
+
+					_shiftRPMVibratePulseDuration = value;
+
+					OnPropertyChanged();
+					ShiftRPMVibratePulseDurationString = $"!{value}";
+				}
+			}
+		}
+
+		private string _shiftRPMVibratePulseDurationString = "80";
+
+		[XmlIgnore]
+		public string ShiftRPMVibratePulseDurationString
+		{
+			get => _shiftRPMVibratePulseDurationString;
+
+			set
+			{
+				if ( ( value.Length > 0 ) && ( value[ 0 ] == '!' ) )
+				{
+					value = value[ 1.. ];
+
+					if ( _shiftRPMVibratePulseDurationString != value )
+					{
+						_shiftRPMVibratePulseDurationString = value;
+
+						OnPropertyChanged();
+					}
 				}
 			}
 		}
@@ -4232,7 +4421,7 @@ namespace MarvinsAIRA
 		{
 			get
 			{
-				var mainWindow = MarvinsAIRA.MainWindow.Instance;
+				var mainWindow = DeWitsAIRA.MainWindow.Instance;
 
 				if ( mainWindow != null )
 				{

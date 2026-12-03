@@ -3,7 +3,7 @@ using System.Collections;
 using System.Reflection;
 using System.Speech.Synthesis;
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	internal static class SpeechApiReflectionHelper
 	{

@@ -13,7 +13,7 @@ using Newtonsoft.Json.Converters;
 
 #endif
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	public partial class App : Application
 	{
@@ -188,7 +188,7 @@ namespace MarvinsAIRA
 
 			Dispatcher.BeginInvoke( () =>
 			{
-				var mainWindow = MarvinsAIRA.MainWindow.Instance;
+				var mainWindow = DeWitsAIRA.MainWindow.Instance;
 
 				if ( mainWindow != null )
 				{
@@ -275,6 +275,7 @@ namespace MarvinsAIRA
 			_irsdk_numForwardGears = 10;
 
 			_irsdk_tickCountLastFrame = 0;
+			ResetGearShiftVibrations();
 
 			_irsdk_brakeABSactiveLastFrame = false;
 			_irsdk_isOnTrackLastFrame = false;
@@ -310,7 +311,7 @@ namespace MarvinsAIRA
 
 			Dispatcher.BeginInvoke( () =>
 			{
-				var mainWindow = MarvinsAIRA.MainWindow.Instance;
+				var mainWindow = DeWitsAIRA.MainWindow.Instance;
 
 				if ( mainWindow != null )
 				{
@@ -555,7 +556,7 @@ namespace MarvinsAIRA
 
 			// run pretty graph at 30 FPS instead of 60
 
-			var mainWindow = MarvinsAIRA.MainWindow.Instance;
+			var mainWindow = DeWitsAIRA.MainWindow.Instance;
 
 			if ( ( _irsdk_tickCount & 1 ) == 0 )
 			{

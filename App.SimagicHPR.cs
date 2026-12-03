@@ -5,7 +5,7 @@ using System.Windows.Media.Imaging;
 
 using Simagic;
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	public partial class App : Application
 	{
@@ -54,7 +54,7 @@ namespace MarvinsAIRA
 
 		public void InitializeHPR( bool isFirstInitialization = false )
 		{
-			var mainWindow = MarvinsAIRA.MainWindow.Instance;
+			var mainWindow = DeWitsAIRA.MainWindow.Instance;
 
 			if ( isFirstInitialization && ( mainWindow != null ) )
 			{

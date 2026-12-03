@@ -2,9 +2,9 @@
 using System.IO;
 using System.Windows;
 
-using static MarvinsAIRA.Settings;
+using static DeWitsAIRA.Settings;
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	public partial class App : Application
 	{
@@ -58,7 +58,7 @@ namespace MarvinsAIRA
 				_settings_pauseSerialization = false;
 			}
 
-			var mainWindow = MarvinsAIRA.MainWindow.Instance;
+			var mainWindow = DeWitsAIRA.MainWindow.Instance;
 
 			if ( mainWindow != null )
 			{

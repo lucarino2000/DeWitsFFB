@@ -2,7 +2,7 @@
 using System.IO;
 using System.Xml.Serialization;
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	public static class Serializer
 	{

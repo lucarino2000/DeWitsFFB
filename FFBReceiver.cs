@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 
 using vJoyInterfaceWrap;
 
-namespace MarvinsIRFFB
+namespace DeWitsFFB
 {
 	internal class FFBReceiver
 	{

@@ -3,7 +3,7 @@ using System.Windows;
 
 using IRSDKSharper;
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	public partial class App : Application
 	{

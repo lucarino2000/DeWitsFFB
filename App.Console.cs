@@ -4,7 +4,7 @@ using System.IO;
 using System.Text;
 using System.Windows;
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	public partial class App : Application
 	{
@@ -74,7 +74,7 @@ namespace MarvinsAIRA
 
 			Dispatcher.BeginInvoke( () =>
 			{
-				var mainWindow = MarvinsAIRA.MainWindow.Instance;
+				var mainWindow = DeWitsAIRA.MainWindow.Instance;
 
 				if ( mainWindow != null )
 				{

@@ -2,7 +2,7 @@ using System.Text;
 using System.Windows;
 
 /// </remarks>
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	public static class ClipboardHelper
 	{

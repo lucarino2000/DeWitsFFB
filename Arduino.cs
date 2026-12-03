@@ -1,7 +1,7 @@
 
 using System.IO.Ports;
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	public class Arduino( byte[] handshake )
 	{

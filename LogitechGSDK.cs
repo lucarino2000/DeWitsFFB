@@ -1,7 +1,7 @@
 ﻿
 using System.Runtime.InteropServices;
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	public class LogitechGSDK
 	{

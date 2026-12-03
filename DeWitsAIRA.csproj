@@ -7,8 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <Platforms>AnyCPU;x64;x86</Platforms>
-    <ApplicationIcon>white-icon.ico</ApplicationIcon>
-    <PackageIcon>icon.png</PackageIcon>
+    <ApplicationIcon>DeWit.ico</ApplicationIcon>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
@@ -19,7 +18,6 @@
   <ItemGroup>
     <None Remove="a-button.png" />
     <None Remove="ABS.wav" />
-    <None Remove="black-icon.ico" />
     <None Remove="c-button.png" />
     <None Remove="click.wav" />
     <None Remove="minus-button.png" />
@@ -29,7 +27,7 @@
     <None Remove="record-button.png" />
     <None Remove="steering-wheel.png" />
     <None Remove="u-button.png" />
-    <None Remove="white-icon.ico" />
+    <None Remove="DeWit.ico" />
   </ItemGroup>
 
   <ItemGroup>
@@ -43,7 +41,6 @@
     <PackageReference Include="SharpDX.DirectSound" Version="4.2.0" />
     <PackageReference Include="SharpDX.XAudio2" Version="4.2.0" />
     <PackageReference Include="System.IO.Ports" Version="9.0.4" />
-    <PackageReference Include="System.Net.Http" Version="4.3.4" />
     <PackageReference Include="System.Speech" Version="9.0.4" />
     <PackageReference Include="System.Text.RegularExpressions" Version="4.3.1" />
   </ItemGroup>
@@ -56,7 +53,6 @@
   <ItemGroup>
     <Resource Include="a-button.png" />
     <Resource Include="abs.wav" />
-    <Resource Include="black-icon.ico" />
     <Resource Include="c-button.png" />
     <Resource Include="click.wav" />
     <Resource Include="minus-button.png" />
@@ -66,7 +62,7 @@
     <Resource Include="record-button.png" />
     <Resource Include="steering-wheel.png" />
     <Resource Include="u-button.png" />
-    <Resource Include="white-icon.ico" />
+    <Resource Include="DeWit.ico" />
   </ItemGroup>
 
   <ItemGroup>

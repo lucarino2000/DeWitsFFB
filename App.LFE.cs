@@ -5,7 +5,7 @@ using System.Windows;
 using SharpDX.DirectSound;
 using SharpDX.Multimedia;
 
-namespace MarvinsAIRA
+namespace DeWitsAIRA
 {
 	public partial class App : Application
 	{
