@@ -32,7 +32,4 @@ Name: "{group}\DeWit's Awesome iRacing App"; Filename: "{app}\DeWitsAIRA.exe"
 Name: "{userdesktop}\DeWit's Awesome iRacing App"; Filename: "{app}\DeWitsAIRA.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\DeWitsAIRA.exe"; Description: "{cm:LaunchProgram,{cm:AppName}}"; Flags: nowait postinstall skipifsilent
-
-[CustomMessages]
-LaunchProgram=Start DeWit's Awesome iRacing App
+Filename: "{app}\DeWitsAIRA.exe"; Description: "{cm:LaunchProgram,DeWit's Awesome iRacing App}"; Flags: nowait postinstall skipifsilent

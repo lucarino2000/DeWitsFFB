@@ -69,7 +69,7 @@ namespace DeWitsAIRA
 
 			if ( Settings.PedalHapticsEnabled )
 			{
-				_hpr.Initialize();
+				_hpr.Initialize( true );
 			}
 		}
 
