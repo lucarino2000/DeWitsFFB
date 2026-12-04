@@ -1,5 +1,7 @@
 # DeWit's Force Feedback
 
+![DeWit](DeWit.png)
+
 This is a customized version of the classic iRacing force-feedback application. It includes configurable gear-change and shift-RPM wheel vibrations.
 
 Download the [compiled installer](Installer/DeWitsAIRA-Setup-1.13.610.1439.exe).
