@@ -2,6 +2,8 @@
 
 This is a customized version of the classic iRacing force-feedback application. It includes configurable gear-change and shift-RPM wheel vibrations.
 
+Download the [compiled installer](Installer/DeWitsAIRA-Setup-1.13.610.1439.exe).
+
 The application does not check for or install updates automatically. To install a build, publish the app and compile `InstallScript.iss` with Inno Setup.
 
 ## Build
